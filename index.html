@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>SmartRecall — карточки для учёбы</title>
+<style>
+:root{--bg:#f4f6fb;--panel:#fff;--text:#172033;--muted:#697386;--line:#e4e8f0;--accent:#5b67e8;--accent2:#eef0ff;--good:#16865b;--bad:#d9364f;--shadow:0 12px 35px rgba(28,39,70,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input,textarea,select{font:inherit}button{cursor:pointer;border:0;border-radius:12px;padding:11px 15px;background:var(--accent);color:white;font-weight:650}button.secondary{background:var(--accent2);color:var(--accent)}button.ghost{background:transparent;color:var(--muted);border:1px solid var(--line)}button.danger{background:#fff0f2;color:var(--bad)}button:disabled{opacity:.45;cursor:not-allowed}
+.app{max-width:1180px;margin:auto;padding:22px 18px 50px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#6572f5,#8c5ce7);display:grid;place-items:center;color:#fff;font-size:21px;font-weight:800}.brand h1{font-size:20px;margin:0}.brand small{color:var(--muted)}.top-actions{display:flex;gap:8px;flex-wrap:wrap}
+.layout{display:grid;grid-template-columns:245px minmax(0,1fr);gap:18px}.sidebar,.main{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}.sidebar{padding:16px;height:max-content}.main{padding:22px;min-height:570px}.side-title{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750;margin:4px 8px 10px}.navitem{width:100%;display:flex;justify-content:space-between;align-items:center;background:transparent;color:var(--text);text-align:left;padding:10px;border-radius:11px;font-weight:550;margin:2px 0}.navitem.active,.navitem:hover{background:var(--accent2);color:var(--accent)}.count{font-size:12px;color:var(--muted)}.folder-add{width:100%;margin-top:8px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 22px}.stat{background:#f8f9fd;border:1px solid var(--line);padding:14px;border-radius:15px}.stat strong{font-size:23px;display:block}.stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.section-head h2{margin:0;font-size:22px}.muted{color:var(--muted)}.toolbar{display:flex;gap:8px;flex-wrap:wrap}.card-list{display:grid;gap:10px}.card-row{display:flex;justify-content:space-between;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:13px}.card-row h3{margin:0 0 4px;font-size:15px}.card-row p{margin:0;color:var(--muted);font-size:13px}.row-actions{display:flex;gap:6px;flex-shrink:0}.row-actions button{padding:8px 10px;font-size:13px}.empty{padding:50px 18px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.empty b{display:block;color:var(--text);font-size:17px;margin-bottom:5px}
+.field{display:grid;gap:6px;margin:13px 0}.field label{font-weight:650;font-size:13px}.field input,.field textarea,.field select{width:100%;padding:12px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--text);outline:none}.field textarea{min-height:85px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5b67e81c}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.form-actions{display:flex;gap:8px;justify-content:flex-end;margin-top:18px}.preview-media{max-width:100%;max-height:210px;border-radius:12px;margin-top:8px}
+.study-wrap{max-width:720px;margin:10px auto}.study-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;margin-bottom:12px}.progress{height:7px;background:#edf0f6;border-radius:99px;overflow:hidden;margin-bottom:22px}.progress>i{display:block;height:100%;background:var(--accent);width:0}.study-card{border:1px solid var(--line);border-radius:20px;padding:26px;background:#fff;min-height:270px}.study-label{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:750}.question{font-size:24px;font-weight:720;margin:12px 0 20px;white-space:pre-wrap;overflow-wrap:anywhere}.answer-box{width:100%;min-height:115px;padding:14px;border:1px solid var(--line);border-radius:13px;font-size:17px;outline:none;resize:vertical}.answer-box:focus{border-color:var(--accent);box-shadow:0 0 0 3px #5b67e81c}.diff{display:flex;flex-wrap:wrap;gap:0;margin-top:13px;font-size:16px;line-height:1.9;overflow-wrap:anywhere}.diff span{white-space:pre-wrap}.correct-char{color:var(--good);background:#e8f7ef;border-radius:3px}.wrong-char{color:var(--bad);background:#ffe9ed;border-radius:3px;text-decoration:underline;text-decoration-color:var(--bad)}.feedback{font-size:13px;margin-top:8px;color:var(--muted)}.study-actions{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;margin-top:17px}.media-area img,.media-area video,.media-area audio{display:block;max-width:100%;max-height:230px;margin:12px auto;border-radius:12px}.media-area video{width:100%}.pill{display:inline-block;background:var(--accent2);color:var(--accent);padding:4px 9px;border-radius:99px;font-size:12px;font-weight:700}.hidden{display:none!important}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#172033;color:#fff;padding:11px 16px;border-radius:12px;box-shadow:var(--shadow);z-index:10;max-width:90%;text-align:center}.modal-back{position:fixed;inset:0;background:#11182777;display:grid;place-items:center;padding:15px;z-index:20}.modal{width:min(440px,100%);background:#fff;padding:22px;border-radius:18px;box-shadow:var(--shadow)}.modal h3{margin-top:0}.modal .field{margin-bottom:10px}
+@media(max-width:760px){.app{padding:14px 12px 35px}.layout{grid-template-columns:1fr}.sidebar{padding:10px;display:flex;gap:6px;overflow:auto;align-items:center}.side-title,.folder-add{display:none}.navitem{white-space:nowrap;width:auto;flex-shrink:0}.main{padding:16px;min-height:500px}.stats{gap:7px}.stat{padding:10px}.stat strong{font-size:19px}.top{align-items:flex-start}.top-actions button{padding:9px 10px}.section-head{align-items:flex-start;flex-direction:column}.form-grid{grid-template-columns:1fr}.question{font-size:21px}.card-row{align-items:flex-start}.row-actions{flex-direction:column}.study-card{padding:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top">
+ <div class="brand"><div class="logo">S</div><div><h1>SmartRecall</h1><small>Учись активно. Запоминай надолго.</small></div></div>
+ <div class="top-actions"><button class="secondary" id="exportBtn">Экспорт</button><button class="secondary" id="importBtn">Импорт</button><button id="newCardTop">＋ Карточка</button></div>
+</header>
+<div class="layout">
+ <aside class="sidebar">
+  <div class="side-title">Библиотека</div>
+  <button class="navitem active" data-view="all">Все карточки <span class="count" id="allCount">0</span></button>
+  <button class="navitem" data-view="due">К повторению <span class="count" id="dueCount">0</span></button>
+  <button class="navitem" data-view="unlearned">Не изучены <span class="count" id="newCount">0</span></button>
+  <div class="side-title" style="margin-top:17px">Папки</div>
+  <div id="folderNav"></div>
+  <button class="secondary folder-add" id="addFolder">＋ Создать папку</button>
+ </aside>
+ <main class="main">
+  <section id="homeView">
+   <div class="stats">
+    <div class="stat"><strong id="statTotal">0</strong><span>Всего карточек</span></div>
+    <div class="stat"><strong id="statLearned">0</strong><span>Изучено</span></div>
+    <div class="stat"><strong id="statDue">0</strong><span>К повторению</span></div>
+   </div>
+   <div class="section-head"><div><h2 id="listTitle">Все карточки</h2><div class="muted" id="listSubtitle">Создай первую карточку или папку</div></div><div class="toolbar"><button class="secondary" id="studyBtn">Начать учёбу</button><button id="newCardBtn">＋ Создать карточку</button></div></div>
+   <div id="cardList" class="card-list"></div>
+  </section>
+  <section id="editorView" class="hidden">
+   <div class="section-head"><div><h2 id="editorTitle">Новая карточка</h2><div class="muted">Заполни вопрос и ответ</div></div><button class="ghost" id="cancelEditor">← Назад</button></div>
+   <form id="cardForm">
+    <div class="form-grid">
+     <div class="field"><label for="cardTitle">Короткое название (необязательно)</label><input id="cardTitle" placeholder="Например: Primary healthcare"></div>
+     <div class="field"><label for="cardFolder">Папка</label><select id="cardFolder"></select></div>
+    </div>
+    <div class="field"><label for="cardMode">Режим карточки</label><select id="cardMode"><option value="flip">Обычная карточка — вопрос и ответ</option><option value="write">Написание ответа — ввод вручную</option></select></div>
+    <div class="field"><label for="cardQuestion">Вопрос / лицевая сторона *</label><textarea id="cardQuestion" required placeholder="Напиши вопрос или термин…"></textarea></div>
+    <div class="field"><label for="cardAnswer">Правильный ответ *</label><textarea id="cardAnswer" required placeholder="Напиши правильный ответ…"></textarea></div>
+    <div class="form-grid">
+     <div class="field"><label for="cardImage">Изображение</label><input type="file" id="cardImage" accept="image/*"></div>
+     <div class="field"><label for="cardVideo">Видео</label><input type="file" id="cardVideo" accept="video/*"></div>
+    </div>
+    <div class="field"><label for="cardAudio">Аудио</label><input type="file" id="cardAudio" accept="audio/*"></div>
+    <div id="existingMedia" class="muted"></div>
+    <div class="form-actions"><button type="button" class="ghost" id="cancelEditor2">Отмена</button><button type="submit">Сохранить карточку</button></div>
+   </form>
+  </section>
+  <section id="studyView" class="hidden">
+   <div class="section-head"><div><h2>Режим изучения</h2><div class="muted">Вспоминай самостоятельно — не подглядывай</div></div><button class="ghost" id="exitStudy">Завершить</button></div>
+   <div class="study-wrap">
+    <div class="study-meta"><span id="studyCounter">Карточка 1</span><span id="studyModeTag" class="pill">Написание</span></div>
+    <div class="progress"><i id="progressBar"></i></div>
+    <div class="study-card">
+     <div class="study-label">Вопрос</div><div class="question" id="studyQuestion"></div>
+     <div class="media-area" id="studyMedia"></div>
+     <div id="flipAnswer" class="hidden"><div class="study-label">Ответ</div><div class="question" id="shownAnswer" style="font-size:19px;font-weight:550"></div></div>
+     <div id="writeArea" class="hidden"><label class="study-label" for="typedAnswer">Твой ответ</label><textarea id="typedAnswer" class="answer-box" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Введи ответ самостоятельно…"></textarea><div id="diff" class="diff" aria-live="polite"></div><div id="writeFeedback" class="feedback">Правильный ответ не показывается. Исправь все красные символы.</div></div>
+    </div>
+    <div class="study-actions"><button class="ghost" id="skipCard">Пропустить</button><div class="toolbar"><button class="secondary hidden" id="revealBtn">Показать ответ</button><button id="checkBtn">Проверить</button><button class="danger hidden" id="didntKnowBtn">Не знал</button><button class="secondary hidden" id="knewBtn">Знал</button><button class="hidden" id="nextBtn">Следующая карточка →</button></div></div>
+   </div>
+  </section>
+ </main>
+</div>
+</div>
+<div id="toast" class="toast hidden" role="status"></div>
+<div id="modalRoot"></div>
+<input type="file" id="importFile" accept="application/json" class="hidden">
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const DB_NAME = "SmartRecallDB", STORE = "cards", FOLDERS = "folders";
+let db, cards=[], folders=[], currentView="all", currentFolder=null, editingId=null, studyQueue=[], studyIndex=0, currentCard=null, wrongCount=0, revealed=false, mediaDraft={};
+const today=()=>Date.now();
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(DB_NAME,1);req.onupgradeneeded=()=>{const d=req.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:"id"});if(!d.objectStoreNames.contains(FOLDERS))d.createObjectStore(FOLDERS,{keyPath:"id"});};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error);});}
+function store(name,mode="readonly"){return db.transaction(name,mode).objectStore(name)}
+function getAll(name){return new Promise((res,rej)=>{const r=store(name).getAll();r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});}
+function put(name,obj){return new Promise((res,rej)=>{const r=store(name,"readwrite").put(obj);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function del(name,id){return new Promise((res,rej)=>{const r=store(name,"readwrite").delete(id);r.onsuccess=()=>res();r.onerror=()=>rej(r.error);});}
+function uid(){return crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();}
+function toast(msg){$("toast").textContent=msg;$("toast").classList.remove("hidden");setTimeout(()=>$("toast").classList.add("hidden"),2600);}
+function escapeHTML(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function due(c){return !c.dueAt||c.dueAt<=today();}
+function learned(c){return (c.correctStreak||0)>0 && !c.unlearned;}
+function show(view){$("homeView").classList.toggle("hidden",view!=="home");$("editorView").classList.toggle("hidden",view!=="editor");$("studyView").classList.toggle("hidden",view!=="study");}
+function countForFolder(id){return cards.filter(c=>c.folderId===id).length;}
+function render(){
+ $("allCount").textContent=cards.length;$("dueCount").textContent=cards.filter(due).length;$("newCount").textContent=cards.filter(c=>c.unlearned||!c.correctStreak).length;
+ $("statTotal").textContent=cards.length;$("statLearned").textContent=cards.filter(learned).length;$("statDue").textContent=cards.filter(due).length;
+ $("folderNav").innerHTML=folders.map(f=>`<button class="navitem ${currentView==="folder"&&currentFolder===f.id?"active":""}" data-folder="${f.id}">${escapeHTML(f.name)} <span class="count">${countForFolder(f.id)}</span></button>`).join("");
+ document.querySelectorAll("[data-view]").forEach(b=>b.classList.toggle("active",b.dataset.view===currentView));
+ let list=cards;
+ if(currentView==="due")list=cards.filter(due);
+ else if(currentView==="unlearned")list=cards.filter(c=>c.unlearned||!c.correctStreak);
+ else if(currentView==="folder")list=cards.filter(c=>c.folderId===currentFolder);
+ $("listTitle").textContent=currentView==="due"?"К повторению":currentView==="unlearned"?"Не изучены":currentView==="folder"?(folders.find(f=>f.id===currentFolder)?.name||"Папка"):"Все карточки";
+ $("listSubtitle").textContent=`${list.length} ${list.length===1?"карточка":"карточек"}`;
+ $("cardList").innerHTML=list.length?list.map(c=>`<article class="card-row"><div style="min-width:0"><h3>${escapeHTML(c.title||c.question)}</h3><p>${c.mode==="write"?"Написание":"Обычная карточка"} · ${escapeHTML((c.question||"").slice(0,90))}</p></div><div class="row-actions"><button class="secondary" data-edit="${c.id}">Изменить</button><button class="ghost" data-studyone="${c.id}">Учить</button><button class="danger" data-delete="${c.id}">×</button></div></article>`).join(""):`<div class="empty"><b>Пока здесь пусто</b>Создай карточку — она появится в этом списке.</div>`;
+}
+function refreshFolderSelect(){ $("cardFolder").innerHTML='<option value="">Без папки</option>'+folders.map(f=>`<option value="${f.id}">${escapeHTML(f.name)}</option>`).join("");}
+function openEditor(id=null){
+ editingId=id;mediaDraft={};$("cardForm").reset();refreshFolderSelect();$("existingMedia").textContent="";
+ const c=cards.find(x=>x.id===id);
+ $("editorTitle").textContent=c?"Редактировать карточку":"Новая карточка";
+ if(c){$("cardTitle").value=c.title||"";$("cardFolder").value=c.folderId||"";$("cardMode").value=c.mode;$("cardQuestion").value=c.question;$("cardAnswer").value=c.answer;mediaDraft={image:c.image||null,video:c.video||null,audio:c.audio||null};$("existingMedia").textContent=["image","video","audio"].filter(k=>c[k]).map(k=>`Есть ${k==="image"?"изображение":k==="video"?"видео":"аудио"} (новый файл заменит его)`).join(" · ");}
+ show("editor");
+}
+async function saveCard(e){e.preventDefault();const question=$("cardQuestion").value.trim(),answer=$("cardAnswer").value.trim();if(!question||!answer){toast("Заполни вопрос и ответ.");return;}
+ const old=cards.find(c=>c.id===editingId);const obj={...(old||{}),id:editingId||uid(),title:$("cardTitle").value.trim(),folderId:$("cardFolder").value||null,mode:$("cardMode").value,question,answer,image:mediaDraft.image||null,video:mediaDraft.video||null,audio:mediaDraft.audio||null,createdAt:old?.createdAt||today(),updatedAt:today(),dueAt:old?.dueAt||today(),correctStreak:old?.correctStreak||0,unlearned:old?.unlearned??true};
+ for(const k of ["image","video","audio"]){const f=$(k==="image"?"cardImage":k==="video"?"cardVideo":"cardAudio").files[0];if(f)obj[k]={blob:f,type:f.type,name:f.name};}
+ await put(STORE,obj);await load();show("home");toast(old?"Карточка обновлена":"Карточка создана");}
+async function load(){cards=await getAll(STORE);folders=await getAll(FOLDERS);render();}
+async function addFolder(){const name=prompt("Название новой папки:");if(!name?.trim())return;await put(FOLDERS,{id:uid(),name:name.trim()});await load();toast("Папка создана");}
+async function deleteCard(id){if(!confirm("Удалить эту карточку?"))return;await del(STORE,id);await load();toast("Карточка удалена");}
+function mediaHTML(m){if(!m?.blob)return "";const url=URL.createObjectURL(m.blob);if(m.type?.startsWith("image/"))return `<img src="${url}" alt="Изображение карточки">`;if(m.type?.startsWith("video/"))return `<video src="${url}" controls playsinline></video>`;if(m.type?.startsWith("audio/"))return `<audio src="${url}" controls></audio>`;return "";}
+function makeQueue(filter=null){let arr=filter?[...filter]:cards.filter(due);if(!arr.length)arr=[...cards];return arr.sort(()=>Math.random()-.5);}
+function startStudy(filter=null){if(!cards.length){toast("Сначала создай карточки.");return;}studyQueue=makeQueue(filter);studyIndex=0;show("study");loadStudyCard();}
+function loadStudyCard(){
+ if(!studyQueue.length){show("home");toast("Нет карточек для изучения.");return;}
+ if(studyIndex>=studyQueue.length){studyQueue=makeQueue();studyIndex=0;if(!studyQueue.length){show("home");return;}}
+ currentCard=studyQueue[studyIndex];wrongCount=0;revealed=false;
+ $("studyCounter").textContent=`Карточка ${studyIndex+1} из ${studyQueue.length}`;$("progressBar").style.width=`${Math.round(studyIndex/studyQueue.length*100)}%`;
+ $("studyQuestion").textContent=currentCard.question;$("studyMedia").innerHTML=[currentCard.image,currentCard.video,currentCard.audio].map(mediaHTML).join("");
+ $("studyModeTag").textContent=currentCard.mode==="write"?"Написание":"Обычная карточка";
+ $("flipAnswer").classList.add("hidden");$("writeArea").classList.toggle("hidden",currentCard.mode!=="write");$("revealBtn").classList.toggle("hidden",currentCard.mode!=="flip");$("checkBtn").classList.toggle("hidden",currentCard.mode!=="write");$("didntKnowBtn").classList.add("hidden");$("knewBtn").classList.add("hidden");$("nextBtn").classList.add("hidden");
+ $("typedAnswer").value="";$("diff").innerHTML="";$("writeFeedback").textContent="Правильный ответ не показывается. Исправь все красные символы.";
+ if(currentCard.mode==="flip"){$("shownAnswer").textContent=currentCard.answer;$("checkBtn").classList.add("hidden");}
+}
+function normalize(s){return s.normalize("NFC").toLocaleLowerCase().replace(/\s+/g," ").trim();}
+function compareTyped(){
+ const target=Array.from(normalize(currentCard.answer)),typed=Array.from(normalize($("typedAnswer").value));
+ const rows=[];let errors=0;const max=Math.max(target.length,typed.length);
+ for(let i=0;i<max;i++){if(i>=typed.length){errors++;rows.push({ch:"·",ok:false});}else if(i>=target.length){errors++;rows.push({ch:typed[i],ok:false});}else{const ok=typed[i]===target[i];if(!ok)errors++;rows.push({ch:typed[i],ok});}}
+ $("diff").innerHTML=rows.map(x=>`<span class="${x.ok?"correct-char":"wrong-char"}">${escapeHTML(x.ch)}</span>`).join("");
+ return {errors,exact:errors===0&&typed.length===target.length};
+}
+async function checkWrite(){
+ const result=compareTyped();if(!result.exact){wrongCount=Math.max(wrongCount,result.errors);$("writeFeedback").textContent=`Есть ошибки: ${result.errors}. Исправь красные символы. Правильный ответ не раскрывается.`;return;}
+ const totalErrors=wrongCount;await grade(currentCard,totalErrors);$("writeFeedback").textContent="Отлично! Ответ написан правильно.";$("nextBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden");
+}
+async function grade(c,errors){
+ if(errors===0){c.correctStreak=(c.correctStreak||0)+1;c.unlearned=false;c.dueAt=today()+Math.min(30,Math.pow(2,c.correctStreak-1))*86400000;}
+ else{
+  c.correctStreak=0;c.unlearned=true;c.dueAt=today();c.lastErrors=errors;
+  // Возвращаем ошибочную карточку в текущую очередь: после трёх или пяти других карточек.
+  const delay=errors>=3?5:3;
+  const already=studyQueue.findIndex((x,i)=>i>studyIndex&&x?.id===c.id);
+  if(already!==-1)studyQueue.splice(already,1);
+  studyQueue.splice(Math.min(studyQueue.length,studyIndex+delay+1),0,c);
+ }
+ await put(STORE,c);
+}
+async function flipReveal(){$("flipAnswer").classList.remove("hidden");$("revealBtn").classList.add("hidden");$("didntKnowBtn").classList.remove("hidden");$("knewBtn").classList.remove("hidden");$("checkBtn").classList.add("hidden");}
+async function flipGrade(good){await grade(currentCard,good?0:1);$("didntKnowBtn").classList.add("hidden");$("knewBtn").classList.add("hidden");nextStudy();}
+function nextStudy(){studyIndex++;loadStudyCard();}
+function skipStudy(){studyIndex++;loadStudyCard();}
+function exportData(){const payload={version:1,folders,cards:cards.map(c=>({...c, image:c.image?{...c.image,blob:null}:null,video:c.video?{...c.video,blob:null}:null,audio:c.audio?{...c.audio,blob:null}:null}))};const blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="smartrecall-backup.json";a.click();URL.revokeObjectURL(a.href);toast("Экспорт готов. Медиафайлы в JSON не включаются.");}
+async function importData(file){try{const data=JSON.parse(await file.text());for(const f of data.folders||[])await put(FOLDERS,f);for(const c of data.cards||[]){for(const k of ["image","video","audio"])if(c[k]&&!c[k].blob)c[k]=null;await put(STORE,c);}await load();toast("Данные импортированы");}catch(e){toast("Не удалось прочитать файл импорта.");}}
+function modalFolderDelete(){/* reserved */}
+document.addEventListener("click",async e=>{
+ const t=e.target.closest("button");if(!t)return;
+ if(t.dataset.view){currentView=t.dataset.view;currentFolder=null;render();}
+ if(t.dataset.folder){currentView="folder";currentFolder=t.dataset.folder;render();}
+ if(t.dataset.edit)openEditor(t.dataset.edit);
+ if(t.dataset.delete)deleteCard(t.dataset.delete);
+ if(t.dataset.studyone){const c=cards.find(x=>x.id===t.dataset.studyone);startStudy([c]);}
+});
+$("newCardTop").onclick=$("newCardBtn").onclick=()=>openEditor();
+$("addFolder").onclick=addFolder;$("cardForm").onsubmit=saveCard;
+$("cancelEditor").onclick=$("cancelEditor2").onclick=()=>show("home");
+$("studyBtn").onclick=()=>startStudy();$("exitStudy").onclick=async()=>{await load();show("home");};
+$("revealBtn").onclick=flipReveal;$("checkBtn").onclick=checkWrite;$("nextBtn").onclick=nextStudy;$("didntKnowBtn").onclick=()=>flipGrade(false);$("knewBtn").onclick=()=>flipGrade(true);$("skipCard").onclick=skipStudy;
+$("typedAnswer").addEventListener("input",()=>{if(currentCard?.mode==="write"){compareTyped();const r=compareTyped();if(r.errors>0)wrongCount=Math.max(wrongCount,r.errors);}});
+$("exportBtn").onclick=exportData;$("importBtn").onclick=()=>$("importFile").click();$("importFile").onchange=e=>{if(e.target.files[0])importData(e.target.files[0]);e.target.value="";};
+$("studyView").addEventListener("click",e=>{if(e.target.id==="nextBtn"&&currentCard.mode==="flip"){}});
+$("studyView").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.metaKey&&currentCard?.mode==="write")checkWrite();});
+(async()=>{try{db=await openDB();await load();}catch(e){alert("Не удалось открыть локальное хранилище. Проверь, что браузер разрешает IndexedDB.");}})();
+})();
+</script>
+</body>
+</html>
